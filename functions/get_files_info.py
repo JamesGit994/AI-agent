@@ -1,4 +1,5 @@
 import os
+from google.genai import types
 
 def get_files_info(working_directory, directory="."):
     absolute_path = os.path.abspath(working_directory)
@@ -18,7 +19,21 @@ def get_files_info(working_directory, directory="."):
     output = list(map((lambda x, y, z: f"- {x}: file_size={y}, is_dir={z}"), content_of_dir, file_size_list, dir_check_list))
     return "\n".join(output)
 
-try:
-    get_files_info("calculator", ".")
-except Exception as e:
-    print(e)
+# try:
+#     get_files_info("calculator", ".")
+# except Exception as e:
+#     print(e)
+
+schema_get_files_info = types.FunctionDeclaration(
+    name="get_files_info",
+    description="Lists files in a specified directory relative to the working directory, providing file size and directory status",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "directory": types.Schema(
+                type=types.Type.STRING,
+                description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
+            ),
+        },
+    ),
+)
